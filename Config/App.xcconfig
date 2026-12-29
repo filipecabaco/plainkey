@@ -1,0 +1,9 @@
+// Defaults that build for the simulator. Put your own values in
+// Config/Secrets.xcconfig, which git ignores:
+//   CODE_SIGNING_ALLOWED = YES          (these three to install on a device)
+//   DEVELOPMENT_TEAM = your-team-id
+//   APP_BUNDLE_ID = your.own.identifier
+CODE_SIGNING_ALLOWED = NO
+CODE_SIGN_STYLE = Automatic
+APP_BUNDLE_ID = com.example.Plainkey
+#include? "Secrets.xcconfig"

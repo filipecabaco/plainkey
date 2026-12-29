@@ -1,0 +1,101 @@
+name: Plainkey
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/App.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+
+targets:
+  Plainkey:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    sources:
+      - Plainkey
+      - Shared
+    info:
+      path: Plainkey/Info.plist
+      properties:
+        AppGroup: group.$(APP_BUNDLE_ID)
+        CFBundleDisplayName: "Plainkey"
+        UILaunchScreen: {}
+        LSApplicationCategoryType: public.app-category.utilities
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    entitlements:
+      path: Plainkey/Plainkey.entitlements
+      properties:
+        com.apple.security.application-groups: [group.$(APP_BUNDLE_ID)]
+    dependencies:
+      - target: KeyboardExtension
+        embed: true
+        codeSign: false
+    scheme:
+      testTargets: [KeyboardTests]
+
+  KeyboardExtension:
+    type: app-extension
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).KeyboardExtension
+        SWIFT_OBJC_BRIDGING_HEADER: KeyboardExtension/Keyboard/ProxyCheck.h
+    sources:
+      - KeyboardExtension
+      - Shared
+    entitlements:
+      path: KeyboardExtension/KeyboardExtension.entitlements
+      properties:
+        com.apple.security.application-groups: [group.$(APP_BUNDLE_ID)]
+    info:
+      path: KeyboardExtension/Info.plist
+      properties:
+        AppGroup: group.$(APP_BUNDLE_ID)
+        CFBundleDisplayName: "Plainkey"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            PrimaryLanguage: en-US
+            SupportsSecureTextInput: true
+            SupportsTextInputSessionConfiguration: true
+            RequestsOpenAccess: false # So iOS itself keeps it off the network
+            IsASCIICapable: true
+            IsDefaultKeyboard: false
+            PrefersRightHandMode: false
+
+  # Built with the keyboard's sources rather than hosted by it: iOS doesn't run
+  # tests inside an extension.
+  KeyboardTests:
+    type: bundle.unit-test
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).Tests
+        GENERATE_INFOPLIST_FILE: true
+    sources:
+      - Tests
+      - Shared
+      - KeyboardExtension/Words
+      - KeyboardExtension/Emoji/EmojiCatalog.swift
+      - KeyboardExtension/Resources

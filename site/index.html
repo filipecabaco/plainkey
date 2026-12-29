@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainkey: just a keyboard</title>
+<meta name="description" content="A free, open source iPhone and iPad keyboard that can’t go online. Type in up to three languages at once.">
+<meta property="og:title" content="Plainkey: just a keyboard">
+<meta property="og:description" content="A free, open source iPhone and iPad keyboard that can’t go online. Type in up to three languages at once.">
+<meta property="og:image" content="https://filipecabaco.github.io/plainkey/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Plainkey logo and the words Just a keyboard">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+<a href="index.html"><picture><source srcset="logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="logo.svg" alt="Plainkey" width="161" height="35"></picture></a>
+<nav><a href="index.html#privacy">Privacy</a><a href="index.html#languages">Languages</a><a href="index.html#features">Features</a><a href="https://github.com/filipecabaco/plainkey">Source</a></nav>
+</header>
+<main>
+<div class="wrap hero">
+<h1>Just a keyboard.</h1>
+<p class="lead">For iPhone and iPad. It can’t go online, so what you type stays with you.</p>
+<a class="action" href="https://github.com/filipecabaco/plainkey">Get the source on GitHub</a>
+<small>Free. App Store version in preparation.</small>
+<div class="keyboard">
+<label><span>Try typing</span><input id="try" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type something. It stays on this page."></label>
+<div aria-hidden="true">
+<div class="row"><button type="button" tabindex="-1" data-key="q">q</button><button type="button" tabindex="-1" data-key="w">w</button><button type="button" tabindex="-1" data-key="e">e</button><button type="button" tabindex="-1" data-key="r">r</button><button type="button" tabindex="-1" data-key="t">t</button><button type="button" tabindex="-1" data-key="y">y</button><button type="button" tabindex="-1" data-key="u">u</button><button type="button" tabindex="-1" data-key="i">i</button><button type="button" tabindex="-1" data-key="o">o</button><button type="button" tabindex="-1" data-key="p">p</button></div>
+<div class="row"><button type="button" tabindex="-1" data-key="a">a</button><button type="button" tabindex="-1" data-key="s">s</button><button type="button" tabindex="-1" data-key="d">d</button><button type="button" tabindex="-1" data-key="f">f</button><button type="button" tabindex="-1" data-key="g">g</button><button type="button" tabindex="-1" data-key="h">h</button><button type="button" tabindex="-1" data-key="j">j</button><button type="button" tabindex="-1" data-key="k">k</button><button type="button" tabindex="-1" data-key="l">l</button></div>
+<div class="row"><button type="button" tabindex="-1" data-key="z">z</button><button type="button" tabindex="-1" data-key="x">x</button><button type="button" tabindex="-1" data-key="c">c</button><button type="button" tabindex="-1" data-key="v">v</button><button type="button" tabindex="-1" data-key="b">b</button><button type="button" tabindex="-1" data-key="n">n</button><button type="button" tabindex="-1" data-key="m">m</button><button type="button" tabindex="-1" class="wide" data-key="Backspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7zM12 9.5l5 5M17 9.5l-5 5"/></svg></button></div>
+<div class="row"><button type="button" tabindex="-1" class="space" data-key=" "></button></div>
+</div>
+</div>
+</div>
+
+<section class="proof"><div class="wrap">
+<div>
+<h2>iOS keeps it offline</h2>
+<p>A keyboard can only reach the internet if you turn on Allow Full Access. Plainkey never asks for it, so that switch isn’t even there.</p>
+<p>iOS will still tell you that a keyboard can access what you type. It has to, or it couldn’t correct your words. Plainkey just has no way to send them anywhere.</p>
+</div>
+<figure><img class="settings" src="settings.png" alt="iPhone Settings for Plainkey, with a single switch that turns the keyboard on" width="1206" height="670"><figcaption>Plainkey in Settings: one switch, no Full Access.</figcaption></figure>
+</div></section>
+
+<section id="privacy"><div class="wrap">
+<h2>What it knows, and where that goes</h2>
+<table class="facts">
+<tr><th scope="row">Internet</th><td><b>No access.</b> iOS blocks it, and there is no code that tries.</td></tr>
+<tr><th scope="row">Clipboard</th><td><b>No access.</b> It can’t see what you copied.</td></tr>
+<tr><th scope="row">What you type</th><td><b>Read, never sent.</b> Only the text around the cursor, to suggest and correct words.</td></tr>
+<tr><th scope="row">Words you use</th><td><b>Kept on your device.</b> New words, and how often you use each word and pair of words. One button in the app forgets them.</td></tr>
+<tr><th scope="row">Contact names</th><td><b>Used, never saved.</b> iOS lists them so that names aren’t corrected.</td></tr>
+<tr><th scope="row">Passwords</th><td><b>Left to Apple.</b> iOS switches to its own keyboard in password fields.</td></tr>
+<tr><th scope="row">Accounts, ads, statistics</th><td><b>None.</b></td></tr>
+</table>
+</div></section>
+
+<section id="languages" class="quiet"><div class="wrap">
+<h2>Three languages, nothing to switch</h2>
+<p class="lead">Turn on up to three. Plainkey follows the one you’re writing in and fixes accents, apostrophes and capitals.</p>
+<table class="words">
+<caption>All with word lists: Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Icelandic, Indonesian, Italian, Lithuanian, Norwegian, Polish, Portuguese, Romanian, Slovenian, Spanish, Swedish and Turkish. Irish and Nynorsk work with your device’s dictionary only.</caption>
+<tr><th scope="row">English</th><td>teh</td><td lang="en">the</td></tr>
+<tr><th scope="row" lang="fr">Français</th><td>aujourdhui</td><td lang="fr">aujourd’hui</td></tr>
+<tr><th scope="row" lang="de">Deutsch</th><td>strasse</td><td lang="de">Straße</td></tr>
+<tr><th scope="row" lang="it">Italiano</th><td>dellacqua</td><td lang="it">dell’acqua</td></tr>
+<tr><th scope="row" lang="pt">Português</th><td>voce</td><td lang="pt">você</td></tr>
+<tr><th scope="row" lang="es">Español</th><td>manana</td><td lang="es">mañana</td></tr>
+<tr><th scope="row" lang="nl">Nederlands</th><td>geinteresseerd</td><td lang="nl">geïnteresseerd</td></tr>
+</table>
+</div></section>
+
+<section id="features"><div class="wrap">
+<h2>Feels like the one you know</h2>
+<p class="lead">Same keys, same places, light and dark, on iPhone and iPad.</p>
+<div class="shots">
+<figure><img src="messages.png" alt="Typing a message, with eight suggested for eigh" width="660" height="1353" loading="lazy"><figcaption><strong>Suggestions and correction</strong>Delete right after a correction to undo it.</figcaption></figure>
+<figure><img src="habits.png" alt="After See you, the first suggestion is Thursday" width="660" height="1353" loading="lazy"><figcaption><strong>Learns how you write</strong>Often write “see you Thursday”? It starts to offer Thursday. This stays on your device.</figcaption></figure>
+<figure><img src="cursor.png" alt="The keys are blank while the cursor moves through a message" width="660" height="1353" loading="lazy"><figcaption><strong>A trackpad for the cursor</strong>Hold the space bar and slide. The keys go blank until you let go.</figcaption></figure>
+<figure><img src="emoji.png" alt="Searching the emoji for cat" width="660" height="1353" loading="lazy"><figcaption><strong>Emoji with search</strong>In English and the languages you chose. Your most used come first.</figcaption></figure>
+<figure><img src="extra.png" alt="The keyboard with a number row, and comma and period keys beside the space bar" width="660" height="1353" loading="lazy"><figcaption><strong>Number row and punctuation, if you want them</strong>A number row, and a comma and period by the space bar. Hold the period for ? and !</figcaption></figure>
+<figure><img src="code.png" alt="The code keys in dark mode, with symbols and language tabs" width="660" height="1353" loading="lazy"><figcaption><strong>Keys for code</strong>Optional, with 20 languages from Bash to TypeScript. Off until you want it.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="rest"><div class="wrap">
+<h2>And the rest</h2>
+<dl>
+<dt>Forgiving keys</dt><dd>There are no dead spots between letters. Near the edge of a key, the word so far decides which letter you meant.</dd>
+<dt>Swipe</dt><dd>Slide across the letters to type a word, or set the same swipe to move the cursor.</dd>
+<dt>Numbers</dt><dd>A number pad with the signs spreadsheets use, if you turn it on.</dd>
+<dt>Math</dt><dd>× ≤ √ π, powers, fractions and Greek letters, if you turn it on.</dd>
+<dt>Accents</dt><dd>Hold a letter. The ones your languages use come first.</dd>
+<dt>Quick replies</dt><dd>Empty messages can open on your most used emoji.</dd>
+<dt>Your way</dt><dd>Turn off automatic capitals or the dictation microphone.</dd>
+<dt>GIFs</dt><dd>None. They would need the internet, and most apps have their own.</dd>
+<dt>Needs</dt><dd>An iPhone or iPad with iOS 17 or later.</dd>
+</dl>
+</div></section>
+
+<section class="quiet close"><div class="wrap">
+<h2>Don’t take our word for it</h2>
+<p class="lead">Every line is public. Read it, change it, build it yourself.</p>
+<a class="action" href="https://github.com/filipecabaco/plainkey">Get the source on GitHub</a>
+</div></section>
+</main>
+<script>
+const field = document.getElementById("try")
+const keys = Object.fromEntries([...document.querySelectorAll("[data-key]")].map(b => [b.dataset.key, b]))
+for (const [key, button] of Object.entries(keys)) button.addEventListener("click", () => {
+  field.value = key === "Backspace" ? field.value.slice(0, -1) : field.value + key
+})
+addEventListener("keydown", e => {
+  keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]?.classList.add("down")
+})
+const release = () => Object.values(keys).forEach(b => b.classList.remove("down"))
+addEventListener("keyup", release)
+addEventListener("blur", release)
+</script>
+<footer><div class="wrap"><span>Free and open source, MIT license</span><span><a href="support.html">Help</a></span><span><a href="privacy.html">Privacy policy</a></span><span><a href="https://github.com/filipecabaco/plainkey#word-lists">Word list credits</a></span></div></footer>
+</body>
+</html>
