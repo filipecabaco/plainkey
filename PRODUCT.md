@@ -31,7 +31,7 @@ Used inside every other app, all day, mostly one-handed and in any light. The ap
 - iOS uses its own keyboard in password and phone fields, and apps can refuse other keyboards.
 - iOS shows its standard notice that a keyboard can access what is typed. It can't be removed, so copy must not contradict it.
 - Requires iOS 17.
-- Undecided: App Store availability date.
+- On the App Store since 31 December 2026, free: https://apps.apple.com/app/id6853874578
 
 ## Brand Commitments
 

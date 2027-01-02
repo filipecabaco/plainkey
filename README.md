@@ -6,6 +6,7 @@
 Just a keyboard for iPhone and iPad. It never asks for Full Access, so iOS keeps
 it off the network: what you type stays on your device.
 
+[App Store](https://apps.apple.com/app/id6853874578) ·
 [Website](https://filipecabaco.github.io/plainkey/) ·
 [Help](https://filipecabaco.github.io/plainkey/support.html) ·
 [Privacy policy](https://filipecabaco.github.io/plainkey/privacy.html)
