@@ -11,6 +11,25 @@ extension KeyboardViewController {
         if emojiLimit > 0 { EmojiUsage.record(emoji, in: defaults) }
     }
 
+    /// The face at the cursor, such as :), if the bar should offer its emoji.
+    var emoticon: (typed: String, emoji: [String])? {
+        guard suggestsEmoticons, isTypingText, lastSwipe == nil else { return nil }
+        return Emoticons.match(atEndOf: textBefore)
+    }
+
+    /// Replaces the face at the cursor.
+    func acceptEmoji(_ emoji: String) {
+        guard let typed = emoticon?.typed else { return }
+        // Typing the face took back the space of a suggestion.
+        let space = textBefore.dropLast(typed.count).last?.isLetter == true ? " " : ""
+        edit { target in
+            for _ in 0..<typed.count { target.deleteBackward() }
+            target.insertText(space + emoji + " ")
+        }
+        hasAutomaticSpace = true
+        if emojiLimit > 0 { EmojiUsage.record(emoji, in: defaults) }
+    }
+
     func makeEmojiGrid() -> UIView {
         let grid = EmojiGrid(rows: 3, columns: emojiColumns)
         // Counted when the panel opens, so nothing moves while tapping.

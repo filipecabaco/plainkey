@@ -61,7 +61,7 @@ extension KeyboardViewController {
 
     /// What the word at the cursor will change to when it ends, if anything.
     private func pendingCorrection() -> String? {
-        guard isWriting, lastSwipe == nil, let words else { return nil }
+        guard isWriting, lastSwipe == nil, emoticon == nil, let words else { return nil }
         let typed = partialWord
         guard let first = typed.first, !keptWords.contains(typed.lowercased()), !learned.contains(typed),
               proxy.documentContextAfterInput?.first?.isLetter != true else { return nil }
@@ -177,6 +177,10 @@ extension KeyboardViewController {
             clearBar()
             bar.directionalLayoutMargins = .init(top: 6 - lift, leading: 6, bottom: 6 + lift, trailing: side)
             if extraTabs.count > 1 { bar.addArrangedSubview(makeExtraTabs()) }
+            return
+        }
+        if let emoticon {
+            showSuggestions(emoticon.emoji) { $0.acceptEmoji($1) }
             return
         }
         let typed = partialWord

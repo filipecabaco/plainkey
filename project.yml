@@ -11,6 +11,8 @@ configFiles:
 settings:
   base:
     SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "2"
 
 targets:
   Plainkey:
@@ -28,6 +30,8 @@ targets:
       properties:
         AppGroup: group.$(APP_BUNDLE_ID)
         CFBundleDisplayName: "Plainkey"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         LSApplicationCategoryType: public.app-category.utilities
         ITSAppUsesNonExemptEncryption: false
@@ -72,6 +76,8 @@ targets:
       properties:
         AppGroup: group.$(APP_BUNDLE_ID)
         CFBundleDisplayName: "Plainkey"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.keyboard-service
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController

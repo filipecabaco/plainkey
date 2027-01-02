@@ -17,6 +17,8 @@ extension Setting where Value == Bool {
     static var numberRow: Self { .init("numberRow", usual: false) }
     /// A comma and a period beside the space bar.
     static var punctuationKeys: Self { .init("punctuationKeys", usual: false) }
+    /// An @ beside the space bar in every field with letters, not only for email.
+    static var atKey: Self { .init("atKey", usual: false) }
     /// Off: sentences, "i" and names stay the way they were typed.
     static var autoCapitalization: Self { .init("autoCapitalization", usual: true) }
     static var showsDictation: Self { .init("showsDictation", usual: true) }
@@ -24,6 +26,8 @@ extension Setting where Value == Bool {
     static var swipeMovesCursor: Self { .init("swipeMovesCursor", usual: false) }
     /// Empty messages open on the emoji.
     static var startsWithEmoji: Self { .init("startsWithEmoji", usual: false) }
+    /// The bar offers emoji for :) and other faces. See `Emoticons`.
+    static var emoticons: Self { .init("emoticons", usual: false) }
     /// The extra keys, a set each. See `ExtraTab`.
     static var numberKeys: Self { .init("numberKeys", usual: false) }
     static var mathKeys: Self { .init("mathKeys", usual: false) }

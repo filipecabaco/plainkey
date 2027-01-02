@@ -40,9 +40,10 @@ extension KeyboardViewController {
         rows[2] = ["⇧"] + rows[2] + ["⌫"]
         switch isSearching ? .text : fieldContext {
         case .email: rows.append(["123", "☺", "␣", "@", ".", "↵"])
-        case .url: rows.append(["123", "␣", ".", "/", ".com", "↵"])
+        case .url: rows.append(["123", "␣"] + (showsAt ? ["@"] : []) + [".", "/", ".com", "↵"])
         default:
-            let space = showsPunctuation && !isSearching ? [",", "␣", "."] : ["␣"]
+            let at = showsAt && !isSearching ? ["@"] : []
+            let space = showsPunctuation && !isSearching ? [",", "␣"] + at + ["."] : ["␣"] + at
             rows.append((usesExtraKeys && !isSearching ? ["{}", "123"] : ["123", "☺"]) + space + ["↵"])
         }
         // Not over search results, or in landscape, where there is no room.

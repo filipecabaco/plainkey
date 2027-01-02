@@ -53,6 +53,10 @@ final class KeyboardViewController: UIInputViewController {
     var showsNumberRow = false
     /// A comma and a period beside the space bar.
     var showsPunctuation = false
+    /// An @ beside the space bar, also outside email fields.
+    var showsAt = false
+    /// Emoji in the bar for :) and other faces.
+    var suggestsEmoticons = false
     /// After a crash while opening: no emoji first, extra keys or extra row.
     private var startsPlain = false
     private var openingTimer: Timer?
@@ -265,6 +269,8 @@ final class KeyboardViewController: UIInputViewController {
         showsCodeLetters = false
         showsNumberRow = setting(.numberRow)
         showsPunctuation = setting(.punctuationKeys)
+        showsAt = setting(.atKey)
+        suggestsEmoticons = setting(.emoticons)
         swipeMovesCursor = setting(.swipeMovesCursor)
         // iOS draws the microphone, and hides it for keyboards that claim their own.
         hasDictationKey = !setting(.showsDictation)

@@ -22,10 +22,12 @@ private struct HomeScreen: View {
     @AppStorage(.codeKeys) private var codeKeys: Bool
     @AppStorage(.numberRow) private var numberRow: Bool
     @AppStorage(.punctuationKeys) private var punctuationKeys: Bool
+    @AppStorage(.atKey) private var atKey: Bool
     @AppStorage(.autoCapitalization) private var autoCapitalization: Bool
     @AppStorage(.showsDictation) private var showsDictation: Bool
     @AppStorage(.swipeMovesCursor) private var swipeMovesCursor: Bool
     @AppStorage(.startsWithEmoji) private var startsWithEmoji: Bool
+    @AppStorage(.emoticons) private var emoticons: Bool
     @AppStorage(.mostUsedEmoji) private var mostUsedEmoji: Int
     @State private var text = ""
     @State private var languages: [Language] = []
@@ -49,7 +51,7 @@ private struct HomeScreen: View {
         .navigationTitle("Plainkey")
         .scrollDismissesKeyboard(.interactively)
         // The keyboard reads its settings when it opens.
-        .onChange(of: [numberRow, punctuationKeys, autoCapitalization, showsDictation, startsWithEmoji, swipeMovesCursor]) { isTyping = false }
+        .onChange(of: [numberRow, punctuationKeys, atKey, emoticons, autoCapitalization, showsDictation, startsWithEmoji, swipeMovesCursor]) { isTyping = false }
         .onChange(of: scenePhase) { if scenePhase == .active { isAdded = Self.keyboardIsAdded } }
     }
 
@@ -79,6 +81,7 @@ private struct HomeScreen: View {
             Toggle("Auto-Capitalization", isOn: $autoCapitalization)
             Toggle("Number row", isOn: $numberRow)
             Toggle("Comma and period keys", isOn: $punctuationKeys)
+            Toggle("@ key", isOn: $atKey)
             Toggle("Dictation microphone", isOn: $showsDictation)
         }
     }
@@ -88,11 +91,12 @@ private struct HomeScreen: View {
             Stepper(value: $mostUsedEmoji, in: 0...50, step: 5) {
                 LabeledContent("Most used", value: mostUsedEmoji == 0 ? "Off" : "\(mostUsedEmoji)")
             }
+            Toggle("Suggest emoji for :)", isOn: $emoticons)
             Toggle("Start with emoji", isOn: $startsWithEmoji)
         } header: {
             Text("Emoji")
         } footer: {
-            Text("Empty messages open on the emoji, for quick replies. ABC shows the letters.")
+            Text("Typing :) or <3 offers emoji above the keys. With Start with emoji, empty messages open on the emoji, for quick replies, and ABC shows the letters.")
         }
     }
 

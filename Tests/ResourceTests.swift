@@ -24,7 +24,7 @@ struct LanguageTests {
 struct SettingTests {
     @Test func startAsAPlainKeyboard() {
         let settings = emptyDefaults()
-        #expect(!settings[.numberRow] && !settings[.startsWithEmoji])
+        #expect(!settings[.numberRow] && !settings[.startsWithEmoji] && !settings[.atKey] && !settings[.emoticons])
         #expect(ExtraTab.chosen { settings[$0] }.isEmpty)
         #expect(settings[.autoCapitalization] && settings[.showsDictation])
         settings.set(true, forKey: Setting.numberRow.key)

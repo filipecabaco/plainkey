@@ -25,7 +25,7 @@ Used inside every other app, all day, mostly one-handed and in any light. The ap
 ## Capabilities and Constraints
 
 - Up to three languages at once with nothing to switch. 20 have word lists. Irish and Nynorsk are Basic: iOS's dictionary only, few suggestions, no swipe typing.
-- Autocorrect, suggestions, swipe typing, accents on hold, emoji with search, number row, QWERTY/QWERTZ/AZERTY, optional extra keys: a number pad, math signs, and code with 20 languages.
+- Autocorrect, suggestions, swipe typing, accents on hold, emoji with search, optional emoji suggestions for :) and other faces, number row, optional @ key, QWERTY/QWERTZ/AZERTY, optional extra keys: a number pad, math signs, and code with 20 languages.
 - Learned words, and counts of the words and word pairs used, stay in the keyboard's own storage and can be cleared.
 - No GIFs and no Full Access, on purpose. No network code in the app or the keyboard.
 - iOS uses its own keyboard in password and phone fields, and apps can refuse other keyboards.
